@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List Básica</title>
+</head>
+<body>
+  <h2>📌 Lista de Tarefas</h2>
+  
+  <input type="text" id="tarefa" placeholder="Digite uma tarefa">
+  <button onclick="adicionar()">Adicionar</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    function adicionar() {
+      let input = document.getElementById("tarefa");
+      let texto = input.value.trim();
+
+      if (texto === "") {
+        alert("Digite uma tarefa!");
+        return;
+      }
+
+      // cria <li>
+      let li = document.createElement("li");
+      li.textContent = texto;
+
+      // cria botão excluir
+      let botao = document.createElement("button");
+      botao.textContent = "❌";
+      botao.style.marginLeft = "10px";
+
+      botao.onclick = function () {
+        li.remove();
+      };
+
+      li.appendChild(botao);
+      document.getElementById("lista").appendChild(li);
+
+      input.value = "";
+      input.focus();
+    }
+
+    // permite adicionar com Enter
+    document.getElementById("tarefa").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        adicionar();
+      }
+    });
+  </script>
+</body>
+</html>

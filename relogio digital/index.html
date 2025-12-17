@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Relógio Digital</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #000000;
+      color: rgb(255, 0, 0);
+      font-family: monospace;
+      font-size: 2em;
+      text-align: center;
+    }
+    #relogio {
+      padding: 20px;
+      border: 2px solid rgb(255, 0, 0);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="relogio"></div>
+
+  <script>
+    function atualizarRelogio() {
+      let agora = new Date();
+
+      // Horas, minutos e segundos
+      let h = String(agora.getHours()).padStart(2, '0');
+      let m = String(agora.getMinutes()).padStart(2, '0');
+      let s = String(agora.getSeconds()).padStart(2, '0');
+
+      // Data completa
+      let dia = String(agora.getDate()).padStart(2, '0');
+      let mes = String(agora.getMonth() + 1).padStart(2, '0'); // Janeiro = 0
+      let ano = agora.getFullYear();
+
+      let horaFormatada = `${h}:${m}:${s}`;
+      let dataFormatada = `${dia}/${mes}/${ano}`;
+
+      document.getElementById("relogio").innerHTML = `
+        <div>${horaFormatada}</div>
+        <div>${dataFormatada}</div>
+      `;
+    }
+
+    // Atualiza a cada 1 segundo
+    setInterval(atualizarRelogio, 1000);
+
+    // Chama uma vez para não esperar 1s inicial
+    atualizarRelogio();
+  </script>
+</body>
+</html>

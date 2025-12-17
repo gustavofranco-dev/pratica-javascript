@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Botão Mágico 4 Cores</title>
+</head>
+<body>
+
+  <p id="texto">✨ Clique no botão mágico! ✨</p>
+  <button onclick="mudarMagia()">Botão Mágico</button>
+
+  <script>
+    let contador = 0;
+
+    function mudarMagia() {
+      let p = document.getElementById("texto");
+
+      if (contador === 0) {
+        p.innerText = "🔥 Vermelho poderoso!";
+        p.style.color = "red";
+      } else if (contador === 1) {
+        p.innerText = "💧 Azul mágico!";
+        p.style.color = "blue";
+      } else if (contador === 2) {
+        p.innerText = "🌟 Dourado brilhante!";
+        p.style.color = "gold";
+      } else if (contador === 3) {
+        p.innerText = "🍀 Verde encantado!";
+        p.style.color = "green";
+      }
+
+      // Atualiza o contador e reinicia ao chegar no 4
+      contador++;
+      if (contador > 3) {
+        contador = 0;
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Botão Mágico</title>
+  <style>
+    
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+    
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #texto {
+      font-size: 22px;
+      font-weight: bold;
+    }
+    button {
+      background: red;
+      color: white;
+        padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <p id="texto">✨ Clique no botão mágico! ✨</p>
+  <button onclick="mudarMagia()">Botão Mágico</button>
+
+  <script>
+    // Arrays com frases, cores e emojis diferentes
+    const frases = [
+      "🔥 O fogo da magia apareceu!",
+      "🌊 Uma onda mágica tomou conta!",
+      "🌈 O arco-íris brilhou!",
+      "⚡ A eletricidade correu no ar!",
+      "🌟 Estrelas caíram do céu!"
+    ];
+
+    const cores = ["red", "blue", "green", "purple", "orange"];
+
+    let indice = 0; // contador para alternar os efeitos
+
+    function mudarMagia() {
+      let p = document.getElementById("texto");
+      // Alterna entre as frases e cores
+      p.innerText = frases[indice];
+      p.style.color = cores[indice];
+      
+      // Atualiza o índice (volta para 0 no final)
+      indice++;
+      if (indice >= frases.length) {
+        indice = 0;
+      }
+    }
+  </script>
+
+</body>
+</html>

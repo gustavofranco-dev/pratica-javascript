@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* ocupa a tela toda */
+}
+
+header, main, footer {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+  align-items: center;     /* centraliza verticalmente */
+  padding: 20px;
+}
+
+header { background: #333; color: white; }
+main   { flex: 1; background: #f0f0f0; }
+footer { background: #222; color: white; }

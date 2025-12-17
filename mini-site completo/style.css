@@ -1,0 +1,142 @@
+/* ======= Estilo Geral ======= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header, footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+footer {
+  font-size: 0.9em;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* ======= Seções ======= */
+section {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ======= Relógio ======= */
+#hora {
+  font-size: 2em;
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+
+/* ======= Lista de Tarefas ======= */
+.lista-container {
+  margin-top: 10px;
+}
+
+#inputTarefa {
+  width: 80%;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+#btnAdd {
+  background: #fff;
+  color: #2575fc;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  margin-left: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#btnAdd:hover {
+  background: #2575fc;
+  color: #fff;
+}
+
+ul {
+  list-style: none;
+  margin-top: 10px;
+  padding: 0;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.2);
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.4s ease;
+}
+
+li button {
+  background: #ff4b2b;
+  border: none;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+li button:hover {
+  background: #ff6b4b;
+}
+
+/* ======= Botão Mágico ======= */
+#btnMagico {
+  background: #fff;
+  color: #2575fc;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#btnMagico:hover {
+  background: #2575fc;
+  color: #fff;
+}
+
+/* ======= Animação ======= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
